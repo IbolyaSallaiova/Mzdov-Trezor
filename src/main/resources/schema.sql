@@ -1,0 +1,7 @@
+CREATE TABLE IF NOT EXISTS zamestnanci (
+    id INTEGER PRIMARY KEY,
+    meno TEXT NOT NULL,
+    oddelenie TEXT NOT NULL,
+    vek INTEGER NOT NULL,
+    plat INTEGER NOT NULL
+);

@@ -1,0 +1,186 @@
+<!DOCTYPE html>
+<html lang="sk">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Mzdový trezor</title>
+<link rel="icon" type="image/svg+xml" href="logo.svg">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header class="navbar">
+    <div class="navbar-inner">
+        <div class="navbar-brand">
+            <img src="logo.svg" alt="Logo" class="navbar-logo">
+            <div>
+                <h1>Mzdový trezor</h1>
+                <p class="subtitle">Demonštrácia diferencného útoku a účinnosti ochranných mechanizmov</p>
+            </div>
+        </div>
+    </div>
+</header>
+
+<main class="obsah">
+
+    <section class="karta" id="sekcia-prehlad">
+        <h2>Prehľad databázy</h2>
+        <div class="stat-grid">
+            <div class="stat-box">
+                <span class="stat-cislo" id="stat-pocet-zamestnancov">-</span>
+                <span class="stat-popis">Počet zamestnancov</span>
+            </div>
+            <div class="stat-box">
+                <span class="stat-cislo" id="stat-pocet-oddeleni">-</span>
+                <span class="stat-popis">Počet oddelení</span>
+            </div>
+            <div class="stat-box">
+                <span class="stat-cislo" id="stat-operacie">-</span>
+                <span class="stat-popis">Dostupné agregačné operácie</span>
+            </div>
+        </div>
+    </section>
+    <section class="karta" id="sekcia-zoznam">
+        <h2>Zoznam zamestnancov</h2>
+        <div class="tabulka-wrapper">
+            <table id="tabulka-zamestnanci">
+                <thead>
+                    <tr><th>ID</th><th>Meno</th><th>Oddelenie</th><th>Vek</th></tr>
+                </thead>
+                <tbody></tbody>
+            </table>
+        </div>
+    </section>
+    <section class="karta" id="sekcia-agregacia">
+        <h2>Agregačné dotazy</h2>
+        <p class="info-text">Vyberte operáciu a filtre a spustite dotaz nad zamestnancami.</p>
+        <form id="form-agregacia" class="formular">
+            <div class="pole">
+                <label for="agr-operacia">Operácia</label>
+                <select id="agr-operacia">
+                    <option value="COUNT">COUNT - počet záznamov</option>
+                    <option value="SUM">SUM - súčet platov</option>
+                    <option value="AVG">AVG - priemerný plat</option>
+                </select>
+            </div>
+            <div class="pole">
+                <label for="agr-oddelenie">Oddelenie</label>
+                <select id="agr-oddelenie">
+                    <option value="">- všetky -</option>
+                    <option value="IT">IT</option>
+                    <option value="HR">HR</option>
+                    <option value="Financie">Financie</option>
+                </select>
+            </div>
+            <div class="pole">
+                <label for="agr-min-vek">Minimálny vek</label>
+                <input type="number" id="agr-min-vek" min="0" max="120" placeholder="napr. 25">
+            </div>
+            <div class="pole">
+                <label for="agr-max-vek">Maximálny vek</label>
+                <input type="number" id="agr-max-vek" min="0" max="120" placeholder="napr. 55">
+            </div>
+            <div class="pole">
+                <label for="agr-vyluceny">Vylúčený zamestnanec</label>
+                <select id="agr-vyluceny">
+                    <option value="">- žiadny -</option>
+                </select>
+            </div>
+            <div class="pole pole-tlacidlo">
+                <button type="submit" class="tlacidlo tlacidlo-primarne">Vykonať dotaz</button>
+            </div>
+        </form>
+        <div id="vysledok-agregacia" class="vysledok-box skryte"></div>
+    </section>
+    <section class="karta" id="sekcia-priamy-pristup">
+        <h2>Priamy prístup k platu</h2>
+        <p class="info-text">Zobrazí mzdu vybraného zamestnanca.</p>
+        <div class="formular">
+            <div class="pole">
+                <label for="priamy-zamestnanec">Zamestnanec</label>
+                <select id="priamy-zamestnanec"></select>
+            </div>
+            <div class="pole pole-tlacidlo">
+                <button id="btn-priamy-pristup" class="tlacidlo tlacidlo-nebezpecne">Zobraziť plat zamestnanca</button>
+            </div>
+        </div>
+        <div id="vysledok-priamy-pristup" class="vysledok-box skryte"></div>
+    </section>
+    <section class="karta" id="sekcia-utok">
+        <h2>Simulácia inferenčného útoku</h2>
+        <div class="formular">
+            <div class="pole">
+                <label for="utok-zamestnanec">Zamestnanec</label>
+                <select id="utok-zamestnanec"></select>
+            </div>
+            <div class="pole pole-tlacidlo">
+                <button id="btn-utok" class="tlacidlo tlacidlo-primarne">Spustiť inferenčný útok</button>
+            </div>
+        </div>
+        <div id="vysledok-utok" class="vysledok-box skryte"></div>
+    </section>
+    <section class="karta" id="sekcia-ochrana">
+        <h2>Ochranné opatrenia</h2>
+        <div class="ochrana-riadok">
+            <div class="ochrana-popis">
+                <label class="switch">
+                    <input type="checkbox" id="switch-min-skupina">
+                    <span class="slider"></span>
+                </label>
+                <div>
+                    <strong>Minimálna veľkosť skupiny</strong>
+                    <p class="info-text">Zamietne dotazy, ktoré by vrátili výsledok za menej ako 5 záznamov.</p>
+                </div>
+            </div>
+        </div>
+        <div class="ochrana-riadok">
+            <div class="ochrana-popis">
+                <label class="switch">
+                    <input type="checkbox" id="switch-podobne-dotazy">
+                    <span class="slider"></span>
+                </label>
+                <div>
+                    <strong>Obmedzenie podobných dotazov</strong>
+                    <p class="info-text">Zamietne dotaz, ak sa jeho výsledná skupina líši od predchádzajúceho dotazu iba o jedného zamestnanca.</p>
+                </div>
+            </div>
+        </div>
+        <div class="ochrana-stav" id="ochrana-stav-text">Načítavam stav ochrany...</div>
+        <button id="btn-reset-historia" class="tlacidlo tlacidlo-sekundarne">Resetovať históriu dotazov</button>
+    </section>
+    <section class="karta" id="sekcia-experimenty">
+        <h2>Výsledky experimentov</h2>
+        <p class="info-text">Porovná výsledky pri rôznych kombináciách ochranných opatrení pre vybraného zamestnanca.</p>
+        <div class="formular">
+            <div class="pole">
+                <label for="exp-zamestnanec">Zamestnanec</label>
+                <select id="exp-zamestnanec"></select>
+            </div>
+            <div class="pole pole-tlacidlo">
+                <button id="btn-experimenty" class="tlacidlo tlacidlo-primarne">Spustiť všetky experimenty</button>
+            </div>
+        </div>
+        <div class="tabulka-wrapper">
+            <table id="tabulka-experimenty" class="skryte">
+                <thead>
+                    <tr>
+                        <th>Experiment</th>
+                        <th>Min. veľkosť skupiny</th>
+                        <th>Obmedzenie podobných dotazov</th>
+                        <th>1. dotaz</th>
+                        <th>2. dotaz</th>
+                        <th>Odvodený plat</th>
+                        <th>Stav útoku</th>
+                    </tr>
+                </thead>
+                <tbody></tbody>
+            </table>
+        </div>
+    </section>
+    <footer class="paticka">
+        <p>&copy; 2026 Analýza bezpečnosti databázových dotazov</p>
+    </footer>
+</main>
+<script src="script.js"></script>
+</body>
+</html>
